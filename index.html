@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tai Nguyen | Chemical Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --band:#F2F5F6; --ink:#1A1F2D; --text:#293047; --muted:#6B7285; --line:#D9DEE2;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Marcellus","Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:18px;line-height:1.7;letter-spacing:.035em;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+a:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+img,video{max-width:100%}
+h1,h2,h3{font-weight:400;color:var(--ink);letter-spacing:0}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+/* Top bar */
+.brand{text-align:center;padding:34px 0 0}
+.brand a{text-decoration:none;font-size:1rem;color:var(--ink)}
+.brand .mark{display:block;width:26px;height:14px;margin:0 auto 8px;border:1.5px solid var(--ink);border-radius:2px;position:relative}
+.brand .mark::after{content:"";position:absolute;right:2px;top:2px;width:9px;height:7px;background:var(--ink)}
+
+/* Hero */
+.hero{text-align:center;padding:clamp(56px,9vw,96px) 0 clamp(64px,9vw,110px)}
+.hero h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.3;margin:0 auto;max-width:20ch}
+
+/* Index */
+.index{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,80px);padding-bottom:clamp(72px,9vw,120px)}
+.index h2{font-size:clamp(2.2rem,4vw,3.1rem);line-height:1.2;margin:0;padding-bottom:.25em;border-bottom:1px solid var(--line);align-self:start;max-width:9.5em}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.items a{display:grid;grid-template-columns:205px 1fr;gap:20px;text-decoration:none;align-items:start}
+.items img{width:205px;height:137px;object-fit:cover;display:block}
+.items .t{font-size:1.06rem;color:var(--ink);display:block;line-height:1.35}
+.items .k{font-size:.8rem;color:var(--muted);display:block;margin-top:4px}
+.items .more{font-size:.85rem;display:inline-block;margin-top:10px;color:var(--ink)}
+.items a:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* Posts */
+.post{padding:clamp(72px,9vw,120px) 0}
+.post.band{background:var(--band)}
+.post-head{text-align:center;max-width:780px;margin:0 auto 40px}
+.post-head .date{font-size:.78rem;color:var(--muted);margin:0 0 18px}
+.post-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.25;margin:0 0 22px}
+.post-head p{text-align:left}
+.col{max-width:780px;margin:0 auto}
+.col > p, .col > ul{max-width:780px}
+.lead-fig{max-width:1100px;margin:0 auto 10px}
+.lead-fig img{display:block;width:100%;height:auto}
+.cap{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.5;font-style:italic}
+figure{margin:0}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.5;font-style:italic}
+
+.step{font-size:1.5rem;line-height:1.3;margin:2.4em 0 .7em;display:flex;align-items:baseline;gap:14px}
+.step span{font-size:.8rem;color:var(--muted);letter-spacing:.12em}
+.sub{font-size:1.3rem;margin:2.2em 0 .7em}
+.changes{padding-left:1.1em;margin:0 0 1em}
+.changes li{margin-bottom:.8em}
+.changes strong{font-weight:400;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.toolsline{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:40px}
+.credit{font-size:.82rem;color:var(--muted)}
+.ba{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+
+.shots{list-style:none;margin:18px 0 8px;padding:0;display:grid;gap:16px}
+.shots.three{grid-template-columns:repeat(3,1fr)}
+.shots.two{grid-template-columns:repeat(2,1fr)}
+.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.shots.two img{height:auto;aspect-ratio:3/4}
+
+.cad{margin:12px 0}
+.cad figure.wide{margin-bottom:16px}
+.cad figure.wide.dark{background:#22272E}
+.cad figure.wide img{display:block;width:100%;height:auto}
+.cad figure.wide.dark figcaption{background:var(--bg);margin:0;padding-top:8px}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:0 auto 10px;align-items:start}
+.pair img,.pair video{display:block;width:100%;height:auto}
+.wide-fig{margin:18px 0 22px}
+.wide-fig img{display:block;width:100%;height:auto;background:#fff}
+.narrow{max-width:440px}
+
+footer{text-align:center;padding:56px 0 60px;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none}
+
+@media (max-width:820px){
+  .index{grid-template-columns:1fr}
+  .items a{grid-template-columns:130px 1fr}
+  .items img{width:130px;height:96px}
+  .shots.three{grid-template-columns:repeat(2,1fr)}
+  .pair{grid-template-columns:1fr}
+}
+
+.nav{display:flex;justify-content:center;gap:28px;margin-top:14px;font-size:.88rem}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.about-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,80px)}
+.about-grid h2{font-size:clamp(2.2rem,4vw,3.1rem);line-height:1.2;margin:0;padding-bottom:.25em;border-bottom:1px solid var(--line);align-self:start;max-width:9.5em}
+.facts{margin:28px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--ink)}
+.facts dd{margin:0;color:var(--text)}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr}.facts div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+
+<div class="brand" id="top"><a href="#top">Tai Nguyen</a></div>
+
+<main>
+  <section class="hero wrap">
+    <h1>Chemical engineering student at UCSD.</h1>
+  </section>
+
+  <section class="index wrap" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul class="items">
+      <li><a href="#research"><img src="images/patch.jpg" alt="Finished ultrasound patch next to a ruler"><span><span class="t">Electrode layout for a wearable ultrasound patch</span><span class="k">Research · Xu Research Group</span><span class="more">Read more →</span></span></a></li>
+      <li><a href="#cube"><img src="images/cube-machine-2.jpg" alt="The assembled Rubik's cube solving machine"><span><span class="t">Rubik’s cube solving machine</span><span class="k">Personal project</span><span class="more">Read more →</span></span></a></li>
+    </ul>
+  </section>
+
+  <article class="post band" id="research">
+    <div class="wrap">
+      <header class="post-head">
+        <p class="date">Xu Research Group, UCSD · Research Lab Assistant · March 2026 to now</p>
+        <h2>Electrode layout for a wearable ultrasound patch</h2>
+        <p>The lab is building a soft ultrasound patch that can image the heart in 3D while you wear it. To steer the beam in 3D, each transducer element needs its own wire, so the patch needs a dense stack of copper electrode layers.</p>
+      </header>
+      <figure class="lead-fig" style="max-width:760px"><img src="images/patch.jpg" alt="Finished ultrasound patch next to a wooden ruler, with copper traces fanning out from a square transducer array to a gold connector tab" width="886" height="640"><figcaption>A finished patch. The array in the middle is about 1 cm across.</figcaption></figure>
+      <div class="col">
+
+        
+
+        <h3 class="step"><span>01</span>How the patch is built</h3>
+        <p>The 256 element patch has five layers. A ground mesh sits on the bottom and four signal layers sit on top, each with 32 traces. Each layer’s pads sit in their own staggered rows so they all stay exposed after stacking.</p>
+        <p>I make those layers. I deposit copper with PVD, laser cut the pattern, and assemble the stack by hand.</p>
+        <ul class="shots three">
+          <li><figure><img src="images/cut.jpg" alt="Laser cut copper electrode layer on tape, with peeled copper scraps beside it" loading="lazy"><figcaption>Right after laser cutting</figcaption></figure></li>
+          <li><figure><img src="images/pads.jpg" alt="Laser cut copper traces under a microscope, ending in two staggered rows of square pads, with a curl of peeled copper at the bottom" loading="lazy"><figcaption>Pads under the microscope, mid weeding</figcaption></figure></li>
+          <li><figure><img src="images/fanout.jpg" alt="Finished copper trace layer fanning out from a row of pads" loading="lazy"><figcaption>A finished signal layer</figcaption></figure></li>
+          <li><figure><img src="images/transfer.jpg" alt="Copper trace pattern on a clear glass slide held up to the light" loading="lazy"><figcaption>Pattern on a glass slide</figcaption></figure></li>
+          <li><figure><img src="images/ground.jpg" alt="Copper ground mesh with serpentine edges, partly peeled, on a slide" loading="lazy"><figcaption>Peeling the ground mesh</figcaption></figure></li>
+          <li><figure><img src="images/groundscope.jpg" alt="Ground mesh under a microscope with a serpentine lead on the right" loading="lazy"><figcaption>Ground mesh under the scope</figcaption></figure></li>
+        </ul>
+
+        <h3 class="step"><span>02</span>Making the pads bigger</h3>
+        <p>My first job was to improve the pads, where each layer connects to the transducer elements. I taught myself AutoCAD and SolidWorks to make the changes.</p>
+        <ul class="changes">
+          <li><strong>Bigger pads.</strong> I swapped the round 0.25 mm pads for 0.32 mm rounded squares. Each pad has about twice the copper area (0.101 mm² vs 0.049 mm²), which improves conductivity and signal and gives more room for error when we line up the layers. I kept every pad on the same 0.6 mm grid, and neighbors still have a 0.28 mm gap.</li>
+          <li><strong>A stretchier ground.</strong> On the ground layer I made the mesh nodes fuller and replaced the single straight lead with four serpentine leads. The wavy shape lets the copper stretch with skin, and if one lead cracks the other three still carry ground.</li>
+        </ul>
+        <div class="cad">
+          <p class="ba">Before</p>
+          <figure class="wide dark"><a href="images/cad-orig-full.jpg" target="_blank"><img src="images/cad-orig-full.jpg" alt="Original layout in AutoCAD colors: ground, layers 1 to 4, and all four signal layers stacked" width="1600" height="773" loading="lazy"></a><figcaption>Original layout, full layers in their AutoCAD colors. The stacked view shows how the four signal layers sit on top of each other.</figcaption></figure>
+          <figure class="wide dark"><a href="images/cad-orig-zoom.jpg" target="_blank"><img src="images/cad-orig-zoom.jpg" alt="Original close up of the pad area on each layer" width="1600" height="335" loading="lazy"></a><figcaption>Close up. Round pads and one straight ground lead.</figcaption></figure>
+          <p class="ba">After</p>
+          <figure class="wide dark"><a href="images/cad-new-full.jpg" target="_blank"><img src="images/cad-new-full.jpg" alt="Redesigned layout in AutoCAD colors: ground with four serpentine leads, layers 1 to 4, and the stacked view" width="1600" height="773" loading="lazy"></a><figcaption>My redesign, full layers. The ground now has four serpentine leads.</figcaption></figure>
+          <figure class="wide dark"><a href="images/cad-new-zoom.jpg" target="_blank"><img src="images/cad-new-zoom.jpg" alt="Redesigned close up with rounded square pads and the new ground mesh" width="1600" height="335" loading="lazy"></a><figcaption>Close up. Rounded square pads in the same spots, and the new ground mesh.</figcaption></figure>
+        </div>
+        <p>We tested patches with the new pads and they worked well.</p>
+
+        <h3 class="step"><span>03</span>Routing everything out of one side</h3>
+        <p>Next, the professor wanted the traces to fan out from one side of the patch instead of two. The old layout routed wires out of both the top and bottom. I reworked the routing so everything exits from one side, and the lab is switching to it.</p>
+
+        <h3 class="step"><span>04</span>Scaling up to 1024 channels</h3>
+        <p>Now I’m scaling the same idea to a 1024 channel patch (a 32 by 32 array). I split it into four quadrants of 256 and spread the traces over 10 layers so every connector pad lands on one edge. We also want the layers to fold onto themselves to save space. That part is still in progress.</p>
+        <div class="cad">
+          <figure class="wide dark"><a href="images/cad-1024-full.jpg" target="_blank"><img src="images/cad-1024-full.jpg" alt="Single sided 1024 channel layout, all four quadrants colored by layer" width="1600" height="754" loading="lazy"></a><figcaption>All four quadrants, colored by layer.</figcaption></figure>
+          <figure class="wide dark" style="max-width:620px"><a href="images/cad-1024-q1.jpg" target="_blank"><img src="images/cad-1024-q1.jpg" alt="One quadrant of the 1024 channel layout, 256 traces colored by layer" width="1292" height="1026" loading="lazy"></a><figcaption>One quadrant, 256 traces.</figcaption></figure>
+        </div>
+
+        <p class="toolsline">Tools: AutoCAD, SolidWorks, PVD, Laser cutting, Soldering, Device assembly</p>
+        <p class="credit">Project background comes from lab member Ray Wu’s senate exam proposal, used with his permission.</p>
+      
+      </div>
+    </div>
+  </article>
+
+  <article class="post" id="cube">
+    <div class="wrap">
+      <header class="post-head">
+        <p class="date">Personal project · Fall 2026 · Done</p>
+        <h2>Rubik’s cube solving machine</h2>
+        <p>I built a machine that solves a Rubik’s cube by itself. The frame is based on an open source design. Six stepper motors grip the six center pieces and turn the faces, and a computer works out the moves. It runs on a store bought GAN cube.</p>
+      </header>
+      <div class="pair">
+        <figure><img src="images/cube-machine-2.jpg" alt="The assembled solver with a Rubik's cube held in the middle by stepper motors on every side, inside a gray and gold 3D printed frame" width="972" height="1000"><figcaption>The assembled machine. A motor grips each of the six centers.</figcaption></figure>
+        <figure><video src="images/cube-turning-hq.mp4" poster="images/cube-turning-hq-poster.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>The machine turning the cube during a test run.</figcaption></figure>
+      </div>
+      <div class="col">
+        <h3 class="sub">What I did</h3>
+        <ul class="changes">
+          <li>Printed the frame and designed my own adapters in SolidWorks to fit the GAN cube. The center plug took a few rounds of printing and measuring with calipers before it fit (15.95 mm down to 15.55 mm). The side adapters slide onto the motor sleeves, and the top lid is held on with magnets so the cube drops in from above.</li>
+          <li>Soldered three protoboards at the campus Makerspace, holding a Teensy 4.1 and six stepper drivers, powered by a 24 V supply.</li>
+          <li>Tuned the driver current. At a 0.9 V reference the motors stalled partway through a turn, so I raised it to about 1.2 V and now they turn fully.</li>
+          <li>Connected the Teensy to my laptop over Ethernet, so I can run the machine from a web app in my browser.</li>
+        </ul>
+
+        <h3 class="sub">Printed frame parts</h3>
+        <figure class="wide-fig"><img src="images/cube-parts-kit-4m.jpg" alt="3D renders of every printed part laid out together: the top motor mount, four side motor mounts, the base plate, the bottom motor mount, six motor sleeves, and six cube adapters" width="1016" height="540" loading="lazy"><figcaption>Every printed part, shown to scale: top motor mount, four side motor mounts, base plate, bottom motor mount, six motor sleeves, and six cube adapters.</figcaption></figure>
+        <figure class="wide-fig narrow" style="margin-left:auto;margin-right:auto"><img src="images/cube-assembly-2.jpg" alt="3D render of the assembled frame with the motor sleeves and adapters reaching into a cube in the middle" width="742" height="922" loading="lazy"><figcaption>The same parts assembled around the cube.</figcaption></figure>
+
+        <h3 class="sub">Electronics I soldered</h3>
+        <ul class="shots two">
+          <li><figure><img src="images/cube-boards-top.jpg" alt="Top of three protoboards with blue heatsinked stepper drivers and a Teensy 4.1 on the bottom board" width="685" height="900" loading="lazy"><figcaption>Top side. The Teensy 4.1 is on the bottom board, and each blue heatsink is a stepper driver.</figcaption></figure></li>
+          <li><figure><img src="images/cube-boards-bottom.jpg" alt="Underside of the three protoboards showing solder joints and solder traces" width="651" height="900" loading="lazy"><figcaption>Underside, with the solder joints and solder traces that wire up each driver.</figcaption></figure></li>
+        </ul>
+        <figure class="wide-fig"><a href="images/cube-schematic-original.png" target="_blank"><img src="images/cube-schematic-original.png" alt="Electronics schematic: a Teensy 4.1 wired to six stepper drivers, each driving one stepper motor, with a 24 V supply, a switch, and a 5 V regulator" width="1800" height="1506" loading="lazy"></a><figcaption>Electronics schematic from the original open source design, which I built from. My build uses different Teensy pins and splits the six drivers across three boards.</figcaption></figure>
+        <figure class="wide-fig"><img src="images/cube-setup-full.jpg" alt="The full setup on a table: the laptop, the three protoboards, and the solver holding a scrambled cube, all wired together" width="1033" height="1100" loading="lazy"><figcaption>Everything hooked up. The boards drive all six motors, and the laptop sends the moves over Ethernet.</figcaption></figure>
+
+        <p class="toolsline">Tools: SolidWorks, 3D printing, Soldering, Arduino, Microcontrollers, Perfboard prototyping</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap"><a href="#top">Tai Nguyen</a></footer>
+</body>
+</html>
